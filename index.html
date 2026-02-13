@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Valentine's Day</title>
+
+	<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+	<div class="falling-hearts" aria-hidden="true"></div>
+	<div class="card">
+	<div class="card__content">
+		<p>
+			Машенька минь, хайрт минь,<br>
+			Амьдралын минь гэрэл минь,<br>
+			Нэг л зүйлийг чамд хэлэхийг хүсэж байна.
+		</p>
+		<p>
+			Би шантарч гуниглах үедээ,<br>
+			Бэрхшээл зүрхийг минь дарж ирэхэд<br>
+			Би үргэлж чам руугаа л очдог.
+		</p>
+		<p>
+			Асуудал ойртож,<br>
+			Айдас сэтгэлд шивнэх мөчид<br>
+			Чи л миний тайвшрал,<br>
+			Чи л миний амар амгалан.
+		</p>
+		<p>
+			Би хамгийн түрүүнд чамайг боддог,<br>
+			Хамгийн түрүүнд чамайг дууддаг,<br>
+			Хамгийн ойр тэвэрч<br>
+			Дулаацахыг хүсдэг хүн минь —<br>
+			Машенька, чи минь.
+		</p>
+	</div>
+
+	<fieldset class="card__color-picker">
+		<legend>Select a color:</legend>
+
+		<input type="radio" id="red" name="color" value="red" />
+		<label for="red">Red</label>
+
+		<input type="radio" id="blue" name="color" value="blue" />
+		<label for="blue">Blue</label>
+
+		<input type="radio" id="green" name="color" value="green" />
+		<label for="green">Green</label>
+
+		<input type="radio" id="yellow" name="color" value="yellow" />
+		<label for="yellow">Yellow</label>
+
+		<input type="radio" id="orange" name="color" value="orange" />
+		<label for="orange">Orange</label>
+	</fieldset>
+	<div>
+
+		<div class="hearts">
+			<div class="heart heart--is-yellow heart--top-left"></div>
+			<div class="heart heart--with-dots heart--is-green heart--left-center"></div>
+			<div class="heart heart--with-dots heart--is-red heart--top-center"></div>
+			<div class="heart heart--is-pink heart--bottom-center"></div>
+			<div class="heart heart--is-orange heart--bottom-right"></div>
+			<div class="heart heart--is-blue heart--with-lines heart--top-right"></div>
+		</div>
+	<script>
+  const holder = document.querySelector(".falling-hearts");
+  const colors = ["#d44835","#ce546d","#e8874e","#e7b843","#58b7ce","#229587"];
+
+  function addHeart(){
+    const h = document.createElement("span");
+
+    const x = Math.random() * 100;                 // left %
+    const size = 10 + Math.random() * 18;          // px
+    const dur = 4 + Math.random() * 5;             // seconds
+    const drift = (Math.random() * 120 - 60) + "px"; // side drift
+    const rot = (Math.random() * 90 - 45) + "deg";
+    const op = 0.35 + Math.random() * 0.55;
+    const color = colors[Math.floor(Math.random()*colors.length)];
+
+    h.style.setProperty("--x", x + "vw");
+    h.style.setProperty("--s", size + "px");
+    h.style.setProperty("--d", dur + "s");
+    h.style.setProperty("--w", drift);
+    h.style.setProperty("--r", rot);
+    h.style.setProperty("--o", op);
+    h.style.setProperty("--c", color);
+
+    holder.appendChild(h);
+
+    setTimeout(() => h.remove(), dur * 1000);
+  }
+
+  // секунд тутам хэд унах вэ
+  setInterval(addHeart, 180); // 250ms = их, 400ms = бага
+</script>	
+</body>
+</html>
